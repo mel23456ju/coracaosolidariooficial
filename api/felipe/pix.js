@@ -23,17 +23,14 @@ module.exports = async function handler(req, res) {
   if (!body || !body.amount || body.amount < 100) {
     return res.status(400).json({ error: 'Valor minimo: R$ 1,00' });
   }
-  if (!body.customer || !body.customer.document) {
-    return res.status(400).json({ error: 'CPF obrigatorio' });
-  }
-
+  var customer = body.customer || {};
   var payload = {
     amount: body.amount,
     customer: {
-      name: body.customer.name || 'Doador Anonimo',
-      document: body.customer.document.replace(/\D/g, ''),
-      email: body.customer.email || 'doador@coracaosolidario.org',
-      phone: (body.customer.phone || '11000000000').replace(/\D/g, '')
+      name: customer.name || 'Doador Anonimo',
+      document: (customer.document || '00000000000').replace(/\D/g, ''),
+      email: customer.email || 'doador@coracaosolidario.org',
+      phone: (customer.phone || '11000000000').replace(/\D/g, '')
     },
     items: [body.item || { title: 'Doacao Coracao Solidario', price: body.amount, quantity: 1 }],
     paymentMethod: 'PIX'

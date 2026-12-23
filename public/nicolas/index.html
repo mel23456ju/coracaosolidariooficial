@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<base href="/nicolas/">
 <title>Coracao Solidario | Ajude o Nicolas</title>
 <meta name="description" content="Nicolas tem 3 anos e precisa de uma cirurgia urgente. 100% do valor vai para o tratamento.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -244,7 +245,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
   <div class="modal">
     <div class="m-step on" id="step1">
       <div class="modal-top"><h3>Ajude o Nicolas</h3><button class="modal-x" onclick="fecharModal()">&#10005;</button></div>
-      <div class="modal-steps"><div class="stp on"><div class="stp-n">1</div> Valor</div><div class="stp-line"></div><div class="stp"><div class="stp-n">2</div> Dados</div></div>
+      <div class="modal-steps"><div class="stp on"><div class="stp-n">1</div> Valor</div><div class="stp-line"></div><div class="stp"><div class="stp-n">2</div> Pix</div></div>
       <div class="modal-body">
         <div class="vals">
           <button class="vbtn" data-v="30" onclick="escolher(30,this)">R$ 30</button>
@@ -258,19 +259,6 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
         </div>
         <div class="ou">Ou digite outro valor</div>
         <div class="livre"><span>R$</span><input type="number" id="customVal" placeholder="0,00" min="1" inputmode="decimal" oninput="limparSel()"></div>
-      </div>
-      <div class="modal-ft"><button class="modal-cta" onclick="irStep2()">CONTINUAR &#10148;</button></div>
-    </div>
-    <div class="m-step" id="step2">
-      <div class="modal-top"><h3>Falta Pouco!</h3><button class="modal-x" onclick="fecharModal()">&#10005;</button></div>
-      <div class="modal-steps"><div class="stp on"><div class="stp-n">&#10003;</div> Valor</div><div class="stp-line" style="background:var(--azul)"></div><div class="stp on"><div class="stp-n">2</div> Dados</div></div>
-      <div class="modal-body">
-        <div class="resumo"><div><div class="lb">Total da Doacao</div><div class="vl" id="showVal">R$ 0,00</div></div><button class="voltar" onclick="irStep1()">Alterar</button></div>
-        <div class="campo"><label>Seu nome <span>(Opcional - deixe em branco para doacao anonima)</span></label><input type="text" id="nome" placeholder="Como podemos te chamar?"></div>
-        <div class="campo"><label>CPF <span>(Necessario para gerar o PIX)</span></label><input type="text" id="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14"></div>
-        <div class="campo"><label>Email <span>(Opcional)</span></label><input type="email" id="email" placeholder="seu@email.com"></div>
-        <div class="campo"><label>WhatsApp <span>(Opcional)</span></label><input type="tel" id="fone" placeholder="(00) 00000-0000"></div>
-        <div style="font-size:.6rem;color:var(--txt2);text-align:center;margin-top:.3rem">Seus dados sao usados apenas para gerar o PIX e nao serao divulgados.</div>
       </div>
       <div class="modal-ft"><button class="modal-cta" onclick="gerarPix()">GERAR PIX AGORA &#128203;</button><div style="text-align:center;font-size:.65rem;color:var(--txt2);font-weight:700;margin-top:8px">&#128737; PAGAMENTO SEGURO E VERIFICADO</div></div>
     </div>
@@ -309,13 +297,12 @@ var API_PIX_STATUS='/api/nicolas/pix/status';
 var valor=null,txId=null,pollTimer=null,countTimer=null;
 function fmt(v){return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2}).format(v)}
 function abrirModal(){var m=document.getElementById('modal');if(m){m.classList.add('on');document.body.style.overflow='hidden';irStep1()}}
-function fecharModal(){var m=document.getElementById('modal');if(m){m.classList.remove('on');document.body.style.overflow='';valor=null;txId=null;if(pollTimer){clearInterval(pollTimer);pollTimer=null}if(countTimer){clearInterval(countTimer);countTimer=null}document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')});var c=document.getElementById('customVal');if(c)c.value='';var n=document.getElementById('nome');if(n)n.value='';var cp=document.getElementById('cpf');if(cp)cp.value='';var em=document.getElementById('email');if(em)em.value='';var f=document.getElementById('fone');if(f)f.value='';document.getElementById('loading').style.display='none';var qr=document.getElementById('qrcode');if(qr)qr.innerHTML='';}}
+function fecharModal(){var m=document.getElementById('modal');if(m){m.classList.remove('on');document.body.style.overflow='';valor=null;txId=null;if(pollTimer){clearInterval(pollTimer);pollTimer=null}if(countTimer){clearInterval(countTimer);countTimer=null}document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')});var c=document.getElementById('customVal');if(c)c.value='';document.getElementById('loading').style.display='none';var qr=document.getElementById('qrcode');if(qr)qr.innerHTML='';}}
 function showStep(id){document.querySelectorAll('.m-step').forEach(function(s){s.classList.remove('on')});var t=document.getElementById(id);if(t)t.classList.add('on');document.getElementById('loading').style.display='none'}
 function irStep1(){showStep('step1')}
-function irStep2(){var c=document.getElementById('customVal'),cv=c?parseFloat(c.value):0;var v=valor;if(cv>0)v=cv;if(!v||v<=0){alert('Selecione ou digite um valor.');return}if(v<1){alert('Valor minimo: R$ 1,00.');return}if(v>7000){alert('Valor maximo: R$ 7.000,00.');return}valor=v;var d=document.getElementById('showVal');if(d)d.textContent=fmt(valor);showStep('step2')}
 function escolher(v,btn){valor=v;document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')});if(btn)btn.classList.add('sel');var c=document.getElementById('customVal');if(c)c.value=''}
 function limparSel(){valor=null;document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')})}
-function gerarPix(){if(!valor||valor<=0)return;var cpfEl=document.getElementById('cpf');var cpfClean=cpfEl.value.replace(/\D/g,'');if(cpfClean.length!==11&&cpfClean.length!==14){alert('Por favor, digite um CPF valido (11 digitos).');cpfEl.focus();return}var nome=document.getElementById('nome').value.trim()||'Doador Anonimo';var email=document.getElementById('email').value.trim()||'doador@coracaosolidario.org';var foneRaw=document.getElementById('fone').value.replace(/\D/g,'');var telefone=foneRaw.length>=10?foneRaw:'11000000000';var amountCents=Math.round(valor*100);var params=new URLSearchParams(window.location.search);var utmData={};['utm_source','utm_campaign','utm_medium','utm_content','utm_term'].forEach(function(k){var v=params.get(k);if(v)utmData[k]=v});document.querySelectorAll('.m-step').forEach(function(s){s.classList.remove('on')});document.getElementById('loading').style.display='flex';fetch(API_PIX_CRIAR,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:amountCents,customer:{name:nome,document:cpfClean,email:email,phone:telefone},item:{title:'Doacao - Ajude o Nicolas - Coracao Solidario',price:amountCents,quantity:1},paymentMethod:'PIX',utm:utmData})}).then(function(res){if(!res.ok)throw new Error('Erro '+res.status);return res.json()}).then(function(data){txId=data.transactionId;mostrarPix(data.pixCode);iniciarPolling();iniciarTimer()}).catch(function(){document.getElementById('loading').style.display='none';alert('Erro ao gerar o PIX. Verifique seus dados e tente novamente.');showStep('step2')})}
+function gerarPix(){var c=document.getElementById('customVal'),cv=c?parseFloat(c.value):0;var v=valor;if(cv>0)v=cv;if(!v||v<=0){alert('Selecione ou digite um valor.');return}if(v<1){alert('Valor minimo: R$ 1,00.');return}if(v>7000){alert('Valor maximo: R$ 7.000,00.');return}valor=v;var amountCents=Math.round(valor*100);var params=new URLSearchParams(window.location.search);var utmData={};['utm_source','utm_campaign','utm_medium','utm_content','utm_term'].forEach(function(k){var v=params.get(k);if(v)utmData[k]=v});document.querySelectorAll('.m-step').forEach(function(s){s.classList.remove('on')});document.getElementById('loading').style.display='flex';fetch(API_PIX_CRIAR,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({amount:amountCents,customer:{name:'Doador Anonimo',document:'00000000000',email:'doador@coracaosolidario.org',phone:'11000000000'},item:{title:'Doacao - Ajude o Nicolas - Coracao Solidario',price:amountCents,quantity:1},paymentMethod:'PIX',utm:utmData})}).then(function(res){if(!res.ok)throw new Error('Erro '+res.status);return res.json()}).then(function(data){txId=data.transactionId;mostrarPix(data.pixCode);iniciarPolling();iniciarTimer()}).catch(function(){document.getElementById('loading').style.display='none';alert('Erro ao gerar o PIX. Tente novamente.');showStep('step1')})}
 function mostrarPix(pixCode){document.getElementById('loading').style.display='none';document.getElementById('pixCodeText').textContent=pixCode;var qrEl=document.getElementById('qrcode');qrEl.innerHTML='';if(typeof QRCode!=='undefined'){new QRCode(qrEl,{text:pixCode,width:200,height:200,colorDark:'#0f1f3d',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}showStep('stepPix')}
 function copiarPix(){var code=document.getElementById('pixCodeText').textContent;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(code).then(mostrarCopiado).catch(function(){copiarFallback(code)})}else{copiarFallback(code)}}
 function copiarFallback(text){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');mostrarCopiado()}catch(e){}document.body.removeChild(ta)}
@@ -328,8 +315,6 @@ document.querySelectorAll('.faq-q').forEach(function(b){b.addEventListener('clic
 document.querySelectorAll('.js-modal').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();abrirModal()})});
 document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)fecharModal()});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharModal()});
-var cpfInput=document.getElementById('cpf');if(cpfInput)cpfInput.addEventListener('input',function(){var v=this.value.replace(/\D/g,'').slice(0,11);if(v.length>9)v=v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6,9)+'-'+v.slice(9);else if(v.length>6)v=v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6);else if(v.length>3)v=v.slice(0,3)+'.'+v.slice(3);this.value=v});
-var ph=document.getElementById('fone');if(ph)ph.addEventListener('input',function(){var v=this.value.replace(/\D/g,'').slice(0,11);if(v.length>6)v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);else if(v.length>0)v='('+v;this.value=v});
 </script>
 </body>
 </html>
