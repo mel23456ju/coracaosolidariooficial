@@ -16,7 +16,7 @@ module.exports = async function handler(req, res) {
   }
 
   try {
-    var response = await fetch(apiUrl + '/' + encodeURIComponent(transactionId), {
+    var response = await fetch(apiUrl + '?transactionId=' + encodeURIComponent(transactionId), {
       method: 'GET',
       headers: { 'Content-Type': 'application/json' }
     });
