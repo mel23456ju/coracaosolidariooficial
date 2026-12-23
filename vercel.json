@@ -1,0 +1,17 @@
+{
+  "version": 2,
+  "builds": [
+    { "src": "api/**/*.js", "use": "@vercel/node" },
+    { "src": "public/**", "use": "@vercel/static" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/api/$1" },
+    { "src": "/nicolas$", "dest": "/public/nicolas/index.html" },
+    { "src": "/nicolas/(.*)", "dest": "/public/nicolas/$1" },
+    { "src": "/felipe$", "dest": "/public/felipe/index.html" },
+    { "src": "/felipe/(.*)", "dest": "/public/felipe/$1" },
+    { "src": "/guilherme$", "dest": "/public/guilherme/index.html" },
+    { "src": "/guilherme/(.*)", "dest": "/public/guilherme/$1" },
+    { "src": "/(.*)", "dest": "/public/$1" }
+  ]
+}

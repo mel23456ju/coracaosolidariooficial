@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coracao Solidario | Ajude o Guilherme</title>
+<meta name="description" content="Guilherme tem 9 anos e precisa de tratamento urgente contra a Epidermolise Bolhosa. 100% do valor vai para o tratamento.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{
+  --azul:#1a3260; --azul-escuro:#0f1f3d; --azul-luz:#eef2f7;
+  --verde:#28a745; --verde-hover:#218838; --verde-sombra:#1e7e34;
+  --amarelo:#F58220; --vermelho:#FF3B30; --laranja:#F58220;
+  --fundo:#FDFBF7; --branco:#fff;
+  --txt:#111814; --txt2:#4F5E55; --borda:#E0E5E2;
+  --raio:14px; --font:'Manrope',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--fundo);color:var(--txt);line-height:1.55;padding-bottom:80px}
+img{max-width:100%;height:auto;display:block;border-radius:var(--raio)}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+.w{max-width:640px;margin:0 auto;padding:0 1.1rem}
+
+/* HEADER */
+.hd{position:sticky;top:0;z-index:90;background:rgba(255,255,255,.97);border-bottom:1px solid #eef0ec}
+.hd-in{max-width:640px;margin:0 auto;padding:0 1.1rem;min-height:60px;display:flex;align-items:center;justify-content:space-between}
+.hd img{height:38px;border-radius:0}
+.hd-btn{padding:10px 14px;background:var(--verde);color:#fff;border-radius:7px;font-size:11px;font-weight:800;letter-spacing:.02em;transition:background .2s}
+.hd-btn:hover{background:var(--verde-hover)}
+
+/* HERO */
+.hero{padding:24px 0 30px;background:var(--azul-luz);text-align:center}
+.hero h1{font-size:clamp(22px,5.5vw,30px);font-weight:900;color:var(--azul-escuro);line-height:1.15;margin-bottom:6px}
+.hero h1 span{display:block;color:var(--amarelo);margin-top:4px;font-size:clamp(18px,4.5vw,24px)}
+.hero-img{margin:16px auto;border-radius:16px;box-shadow:0 12px 28px rgba(0,51,102,.1)}
+
+/* META */
+.meta{background:#fff;border:1px solid var(--borda);border-radius:14px;padding:12px 14px;margin-top:14px;display:flex;align-items:center;gap:14px;box-shadow:0 6px 16px rgba(0,51,102,.05)}
+.meta-num{font-size:clamp(22px,5vw,27px);font-weight:900;color:var(--azul);letter-spacing:-.03em}
+.meta-info{font-size:11px;color:var(--txt2)}
+.meta-info strong{color:var(--azul-escuro);font-weight:800;display:block}
+.meta-social{font-size:11px;color:var(--txt2);margin-top:4px}
+.meta-social b{color:var(--azul-escuro)}
+
+/* CTA */
+.cta{display:block;width:100%;padding:1.1rem;border-radius:var(--raio);background:linear-gradient(180deg,#2ecc71,var(--verde));color:#fff;font-size:1.05rem;font-weight:900;text-transform:uppercase;letter-spacing:.03em;text-align:center;margin-top:16px;box-shadow:0 4px 0 var(--verde-sombra),0 10px 20px rgba(40,167,69,.25);transition:transform .15s,filter .15s}
+.cta:hover{transform:translateY(-2px);filter:brightness(1.03)}
+
+/* SECOES */
+.sec{padding:1.5rem 0}
+.sec-alt{background:var(--branco);border-top:1px solid var(--borda)}
+.tag{font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--azul);margin-bottom:.4rem;display:inline-block}
+.sec h2{font-size:clamp(1.3rem,4.5vw,1.7rem);font-weight:800;color:var(--azul-escuro);margin-bottom:.8rem;line-height:1.15}
+.prose{font-size:.93rem;color:var(--txt2);line-height:1.65}
+.prose p{margin-bottom:.9rem}
+.prose strong{color:var(--txt);font-weight:800}
+.prose img{margin:1.2rem 0}
+.destaque{color:var(--vermelho);font-weight:800}
+
+/* CITACAO */
+.citacao{background:var(--azul-luz);border-left:4px solid var(--azul);border-radius:0 10px 10px 0;padding:.9rem 1rem;margin:1rem 0;font-style:italic;color:var(--azul-escuro);font-size:.95rem;line-height:1.6}
+.citacao strong{display:block;margin-top:.5rem;font-style:normal;font-size:.8rem;color:var(--azul)}
+
+/* MODAL */
+.modal-bg{position:fixed;inset:0;z-index:999;background:rgba(0,51,102,.6);backdrop-filter:blur(5px);display:flex;align-items:center;justify-content:center;padding:1rem;opacity:0;pointer-events:none;transition:opacity .3s}
+.modal-bg.on{opacity:1;pointer-events:all}
+.modal{background:var(--branco);width:100%;max-width:420px;border-radius:var(--raio);overflow:hidden;max-height:92vh;display:flex;flex-direction:column;transform:translateY(20px) scale(.95);transition:all .3s;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+.modal-bg.on .modal{transform:translateY(0) scale(1)}
+.modal-top{background:var(--azul);color:#fff;padding:.9rem 1.1rem;display:flex;align-items:center;justify-content:space-between}
+.modal-top h3{font-size:1rem;font-weight:800}
+.modal-x{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;color:#fff;font-size:14px}
+.modal-steps{display:flex;align-items:center;gap:8px;padding:.6rem 1.1rem;background:var(--fundo);border-bottom:1px solid var(--borda)}
+.stp{font-size:.7rem;font-weight:800;color:var(--txt2);text-transform:uppercase;display:flex;align-items:center;gap:5px}
+.stp.on{color:var(--azul)}
+.stp-n{width:17px;height:17px;background:var(--borda);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.65rem}
+.stp.on .stp-n{background:var(--azul);color:#fff}
+.stp-line{flex:1;height:2px;background:var(--borda)}
+.modal-body{flex:1;overflow-y:auto;padding:1.1rem}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:1rem}
+.vbtn{border:2px solid var(--borda);background:#fff;color:var(--txt);font-size:.9rem;font-weight:800;padding:9px 0;border-radius:9px;transition:all .2s;position:relative}
+.vbtn:hover{border-color:var(--azul)}
+.vbtn.sel{border-color:var(--azul);background:var(--azul-luz);color:var(--azul-escuro)}
+.vbtn.pop{border-color:var(--amarelo)}
+.vbtn.pop::after{content:'MAIS ESCOLHIDO';position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--amarelo);color:var(--azul-escuro);font-size:.45rem;font-weight:800;padding:2px 5px;border-radius:4px;white-space:nowrap}
+.ou{text-align:center;font-size:.7rem;font-weight:800;color:var(--txt2);text-transform:uppercase;margin-bottom:.6rem}
+.livre{display:flex;align-items:center;gap:8px;border:2px solid var(--borda);border-radius:10px;padding:.4rem .9rem}
+.livre:focus-within{border-color:var(--azul);box-shadow:0 0 0 3px rgba(0,86,179,.1)}
+.livre span{font-size:1.1rem;font-weight:800;color:var(--azul)}
+.livre input{border:none;outline:none;font-size:1.3rem;font-weight:800;color:var(--azul-escuro);width:100%;max-width:120px;text-align:center;background:transparent}
+.livre input::placeholder{color:#C3CEC8}
+.modal-ft{padding:1.1rem;border-top:1px solid var(--borda);background:var(--fundo)}
+.modal-cta{width:100%;background:var(--verde);color:#fff;font-size:.95rem;font-weight:800;text-transform:uppercase;padding:.9rem;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:7px;box-shadow:0 6px 16px rgba(40,167,69,.25);transition:all .2s}
+.modal-cta:hover{background:var(--verde-hover);transform:translateY(-1px)}
+.resumo{background:var(--azul-escuro);color:#fff;border-radius:10px;padding:.9rem;margin-bottom:1rem;display:flex;align-items:center;justify-content:space-between}
+.resumo .lb{font-size:.65rem;font-weight:700;color:rgba(255,255,255,.7);text-transform:uppercase;margin-bottom:2px}
+.resumo .vl{font-size:1.4rem;font-weight:900;color:var(--amarelo);line-height:1}
+.resumo .voltar{font-size:.7rem;color:#fff;text-decoration:underline;font-weight:600;cursor:pointer}
+.campo{margin-bottom:.9rem}
+.campo label{display:block;font-size:.75rem;font-weight:800;color:var(--azul-escuro);margin-bottom:3px}
+.campo label span{color:var(--txt2);font-weight:600;font-size:.65rem}
+.campo input{width:100%;border:2px solid var(--borda);border-radius:8px;padding:.75rem;font-size:.9rem;font-weight:600;color:var(--txt);outline:none;transition:border-color .2s}
+.campo input:focus{border-color:var(--azul)}
+.m-step{display:none;flex-direction:column;flex:1;overflow:hidden}
+.m-step.on{display:flex}
+.m-loading{display:none;flex-direction:column;align-items:center;justify-content:center;padding:2.5rem;text-align:center}
+.spin{width:36px;height:36px;border:4px solid var(--azul-luz);border-top-color:var(--azul);border-radius:50%;animation:sp .8s linear infinite;margin-bottom:.8rem}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* PIX SCREEN */
+.pix-timer{font-size:.75rem;color:var(--vermelho);font-weight:700;margin-bottom:.8rem}
+.pix-ou{font-size:.7rem;color:var(--txt2);font-weight:700;text-transform:uppercase;margin:.8rem 0 .5rem}
+.pix-code{background:var(--azul-luz);border:1px solid var(--borda);border-radius:8px;padding:.7rem;font-size:.6rem;color:var(--azul-escuro);word-break:break-all;max-height:70px;overflow-y:auto;text-align:left;line-height:1.4;font-family:monospace}
+.pix-copy{width:100%;background:var(--azul);color:#fff;font-size:.85rem;font-weight:800;padding:.8rem;border-radius:10px;margin-top:.8rem;transition:all .2s;text-transform:uppercase}
+.pix-copy:hover{background:var(--azul-escuro)}
+.pix-copy.copiado{background:var(--verde)}
+.pix-status{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:1rem;font-size:.8rem;color:var(--txt2);font-weight:600}
+.pix-pulse{width:10px;height:10px;background:var(--amarelo);border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
+
+/* FAQ */
+.faq-item{background:#fff;border:1px solid var(--borda);border-radius:10px;overflow:hidden;margin-bottom:.4rem}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:.9rem;font-size:.9rem;font-weight:700;color:var(--azul-escuro);text-align:left}
+.faq-ico{width:22px;height:22px;background:var(--azul-luz);color:var(--azul);border-radius:50%;display:flex;align-items:center;justify-content:center;transition:transform .3s;flex-shrink:0;font-size:12px}
+.faq-item.on .faq-ico{transform:rotate(180deg);background:var(--azul);color:#fff}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s}
+.faq-a-in{padding:0 .9rem .9rem;font-size:.82rem;color:var(--txt2)}
+
+/* FOOTER */
+.ft{background:#fff;padding:2rem 0;text-align:center;border-top:1px solid var(--borda)}
+.ft img{max-width:100px;margin:0 auto .8rem;border-radius:0}
+.ft p{font-size:.75rem;color:var(--txt2);font-weight:600}
+.ft-copy{font-size:.65rem;color:#999;border-top:1px solid var(--borda);padding-top:.8rem;margin-top:.8rem}
+
+/* STICKY */
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:80;padding:.8rem 1rem calc(.8rem + env(safe-area-inset-bottom));background:rgba(255,255,255,.88);backdrop-filter:blur(10px);border-top:1px solid rgba(0,0,0,.06);transform:translateY(100%);transition:transform .4s cubic-bezier(.16,1,.3,1)}
+.dock.on{transform:translateY(0)}
+.dock-in{max-width:460px;margin:0 auto}
+
+@media(max-width:480px){.hd-in{padding:0 .8rem}.hero{padding:18px 0 24px}}
+</style>
+</head>
+<body>
+
+<header class="hd">
+  <div class="hd-in">
+    <a href="#inicio"><img src="imagens/logo.webp" alt="Coracao Solidario"></a>
+    <button class="hd-btn js-modal">FAZER DOACAO</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <div class="w">
+      <h1>O Guilherme esta perdendo a pele e corre risco de vida<span>ele tem apenas 9 anos</span></h1>
+      <img src="imagens/guilherme1.jpg" alt="Guilherme, 9 anos" class="hero-img">
+
+      <div class="meta">
+        <div>
+          <div class="meta-num" id="metaVal">R$ 12.580</div>
+          <div class="meta-social"><b>287 pessoas</b> ja ajudando o Guilherme</div>
+        </div>
+        <div class="meta-info">arrecadados de<strong>R$ 150.000</strong></div>
+      </div>
+
+      <button class="cta js-modal" id="btnHero">&#x1F90D; QUERO AJUDAR O GUILHERME &#x1F90D;</button>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="w">
+      <span class="tag">A HISTORIA</span>
+      <h2>Ele esta perdendo a pele e corre risco de perder mais da metade</h2>
+      <div class="prose">
+        <p>Guilherme tem apenas 9 anos e convive com uma doenca rara e devastadora chamada <strong>Epidermolise Bolhosa</strong>, conhecida como "pele de borboleta". Sua pele e tao fragil quanto uma asa de borboleta: qualquer toque, atrito ou movimento pode causar bolhas, feridas abertas e perda de tecido.</p>
+        <img src="imagens/guilherme2.jpg" alt="Guilherme em tratamento">
+        <p>A condicao ja comprometeu quase todo o corpo do Guilherme e vem <strong>aumentando o risco de infeccoes graves, desnutricao e perda de pele.</strong></p>
+        <p class="destaque">O prazo para a familia e curto: sem tratamento, o dano pode se tornar irreversivel e levar a morte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="w">
+      <h2>Ele tem feridas por todo o corpo e nao consegue comer</h2>
+      <div class="prose">
+        <p>Guilherme tem feridas em toda a boca, o que torna a alimentacao um sofrimento diario. Ele nao consegue comer normalmente. As feridas se espalham pelo corpo inteiro: rosto, bracos, pernas, costas e maos.</p>
+        <img src="imagens/guilherme3.jpg" alt="Guilherme mostrando suas bandagens">
+        <p>A mae do Guilherme ja nao tem mais dinheiro para o tratamento. Os curativos especiais, as gazas vaselinadas, os medicamentos e os acompanhamentos medicos custam muito mais do que a familia consegue pagar.</p>
+
+      </div>
+      <button class="cta js-modal">&#x1F90D; QUERO AJUDAR AGORA &#x1F90D;</button>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="w">
+      <h2>Ele ja perdeu as maozinhas e so queria poder brincar</h2>
+      <div class="prose">
+        <p>A doenca ja tirou do Guilherme algo que toda crianca tem: as maos. Os dedos se fundiram por causa das cicatrizes constantes, e ele perdeu a capacidade de segurar brinquedos, de desenhar, de fazer as coisas simples que toda crianca faz. Mesmo assim, ele ainda tenta viver como crianca. Ele so queria poder brincar.</p>
+        <img src="imagens/guilherme5.jpg" alt="Guilherme com materiais de tratamento">
+        <img src="imagens/guilherme6.jpg" alt="Guilherme pedindo ajuda">
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="w">
+      <h2>Sua doacao pode salvar a vida do Guilherme</h2>
+      <div class="prose">
+        <img src="imagens/guilherme7.jpg" alt="Guilherme implorando por ajuda">
+        <div class="citacao">
+          "Eu imploro... me ajudem a ter uma vida melhor. Eu dependo de doacoes pra continuar vivendo. Que Deus abencoe voce e que voce possa me ajudar."
+          <strong>- Guilherme, 9 anos</strong>
+        </div>
+        <img src="imagens/guilherme8.jpg" alt="Guilherme olhando para a camera">
+        <p>100% do valor arrecadado vai direto para curativos especiais, gazas vaselinadas, medicamentos e cuidados diarios do Guilherme. Um pouco de cada um ja muda tudo.</p>
+      </div>
+      <button class="cta js-modal">&#x1F90D; QUERO AJUDAR O GUILHERME &#x1F90D;</button>
+    </div>
+  </section>
+
+  <section class="sec sec-alt">
+    <div class="w">
+      <span class="tag">DUVIDAS</span>
+      <h2>Perguntas Frequentes</h2>
+      <div class="faq-item"><button class="faq-q">Para onde vai o dinheiro? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">100% do valor e direcionado para curativos especiais, gazas vaselinadas, medicamentos, acompanhamento medico e cuidados diarios do Guilherme.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca para atingir a meta.</div></div></div>
+      <div class="faq-item"><button class="faq-q">E se a meta for ultrapassada? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">O valor excedente sera reservado para cuidados de longo prazo, cirurgias reconstrutivas e acompanhamento medico continuo.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim. Nome, email e WhatsApp sao opcionais. Apenas o CPF e necessario para gerar o PIX.</div></div></div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="w">
+    <img src="imagens/logo.webp" alt="Coracao Solidario">
+    <p>Coracao Solidario - Conectando quem quer ajudar com quem precisa de ajuda.</p>
+    <div class="ft-copy">&copy; 2026 Coracao Solidario &middot; Todos os direitos reservados</div>
+  </div>
+</footer>
+
+<div class="dock on" id="dock">
+  <div class="dock-in">
+    <button class="cta js-modal" style="margin:0">&#x1F90D; QUERO AJUDAR O GUILHERME &#x1F90D;</button>
+  </div>
+</div>
+
+<!-- MODAL DE DOACAO -->
+<div class="modal-bg" id="modal">
+  <div class="modal">
+
+    <!-- STEP 1: VALOR -->
+    <div class="m-step on" id="step1">
+      <div class="modal-top">
+        <h3>Ajude o Guilherme</h3>
+        <button class="modal-x" onclick="fecharModal()">&#10005;</button>
+      </div>
+      <div class="modal-steps">
+        <div class="stp on"><div class="stp-n">1</div> Valor</div>
+        <div class="stp-line"></div>
+        <div class="stp"><div class="stp-n">2</div> Dados</div>
+      </div>
+      <div class="modal-body">
+        <div class="vals">
+          <button class="vbtn pop" data-v="30" onclick="escolher(30,this)">R$ 30</button>
+          <button class="vbtn" data-v="50" onclick="escolher(50,this)">R$ 50</button>
+          <button class="vbtn" data-v="100" onclick="escolher(100,this)">R$ 100</button>
+          <button class="vbtn" data-v="150" onclick="escolher(150,this)">R$ 150</button>
+          <button class="vbtn" data-v="200" onclick="escolher(200,this)">R$ 200</button>
+          <button class="vbtn" data-v="250" onclick="escolher(250,this)">R$ 250</button>
+          <button class="vbtn" data-v="500" onclick="escolher(500,this)">R$ 500</button>
+          <button class="vbtn" data-v="1000" onclick="escolher(1000,this)">R$ 1.000</button>
+        </div>
+        <div class="ou">Ou digite outro valor</div>
+        <div class="livre">
+          <span>R$</span>
+          <input type="number" id="customVal" placeholder="0,00" min="30" inputmode="decimal" oninput="limparSel()">
+        </div>
+      </div>
+      <div class="modal-ft">
+        <button class="modal-cta" onclick="irStep2()">CONTINUAR &#10148;</button>
+      </div>
+    </div>
+
+    <!-- STEP 2: DADOS -->
+    <div class="m-step" id="step2">
+      <div class="modal-top">
+        <h3>Falta Pouco!</h3>
+        <button class="modal-x" onclick="fecharModal()">&#10005;</button>
+      </div>
+      <div class="modal-steps">
+        <div class="stp on"><div class="stp-n">&#10003;</div> Valor</div>
+        <div class="stp-line" style="background:var(--azul)"></div>
+        <div class="stp on"><div class="stp-n">2</div> Dados</div>
+      </div>
+      <div class="modal-body">
+        <div class="resumo">
+          <div>
+            <div class="lb">Total da Doacao</div>
+            <div class="vl" id="showVal">R$ 0,00</div>
+          </div>
+          <button class="voltar" onclick="irStep1()">Alterar</button>
+        </div>
+        <div class="campo">
+          <label>Seu nome <span>(Opcional - deixe em branco para doacao anonima)</span></label>
+          <input type="text" id="nome" placeholder="Como podemos te chamar?">
+        </div>
+        <div class="campo">
+          <label>CPF <span>(Necessario para gerar o PIX)</span></label>
+          <input type="text" id="cpf" placeholder="000.000.000-00" inputmode="numeric" maxlength="14">
+        </div>
+        <div class="campo">
+          <label>Email <span>(Opcional)</span></label>
+          <input type="email" id="email" placeholder="seu@email.com">
+        </div>
+        <div class="campo">
+          <label>WhatsApp <span>(Opcional)</span></label>
+          <input type="tel" id="fone" placeholder="(00) 00000-0000">
+        </div>
+        <div style="font-size:.6rem;color:var(--txt2);text-align:center;margin-top:.3rem">Seus dados sao usados apenas para gerar o PIX e nao serao divulgados.</div>
+      </div>
+      <div class="modal-ft">
+        <button class="modal-cta" onclick="gerarPix()">GERAR PIX AGORA &#128203;</button>
+        <div style="text-align:center;font-size:.65rem;color:var(--txt2);font-weight:700;margin-top:8px">&#128737; PAGAMENTO SEGURO E VERIFICADO</div>
+      </div>
+    </div>
+
+    <!-- STEP PIX: QR CODE -->
+    <div class="m-step" id="stepPix">
+      <div class="modal-top">
+        <h3>Escaneie o QR Code</h3>
+        <button class="modal-x" onclick="fecharModal()">&#10005;</button>
+      </div>
+      <div class="modal-body" style="text-align:center">
+        <div class="pix-timer" id="pixTimer">Expira em <b>15:00</b></div>
+        <div id="qrcode" style="display:inline-block;margin:0 auto .5rem"></div>
+        <div class="pix-ou">ou copie o codigo PIX</div>
+        <div class="pix-code" id="pixCodeBox"><span id="pixCodeText"></span></div>
+        <button class="pix-copy" id="btnCopy" onclick="copiarPix()">COPIAR CODIGO PIX</button>
+        <div class="pix-status" id="pixStatus">
+          <div class="pix-pulse"></div>
+          Aguardando pagamento...
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP SUCESSO -->
+    <div class="m-step" id="stepSucesso">
+      <div class="modal-top" style="background:var(--verde)">
+        <h3>Pagamento Confirmado!</h3>
+        <button class="modal-x" onclick="fecharModal()">&#10005;</button>
+      </div>
+      <div class="modal-body" style="text-align:center;padding:2rem 1.1rem">
+        <div style="font-size:3.5rem;margin-bottom:.8rem">&#9989;</div>
+        <h3 style="font-size:1.2rem;color:var(--azul-escuro);margin-bottom:.4rem">Obrigado pela sua doacao!</h3>
+        <div style="font-size:1.4rem;font-weight:900;color:var(--verde);margin-bottom:.8rem" id="sucessoValor">R$ 100,00</div>
+        <p style="font-size:.85rem;color:var(--txt2);line-height:1.6;margin-bottom:1.2rem">Sua doacao vai ajudar diretamente o Guilherme no tratamento da Epidermolise Bolhosa. Que Deus abencoe voce!</p>
+        <button class="modal-cta" onclick="fecharModal()" style="background:var(--verde)">FECHAR</button>
+      </div>
+    </div>
+
+    <!-- LOADING -->
+    <div class="m-loading" id="loading">
+      <div class="spin"></div>
+      <h3 style="font-size:1.1rem;color:var(--azul-escuro)">Gerando sua chave PIX...</h3>
+      <p style="font-size:.82rem;color:var(--txt2)">Agradecemos o seu coracao generoso &#128153;</p>
+    </div>
+
+  </div>
+</div>
+
+<script>
+// Endpoints do backend que fazem proxy para a API Duttyfy
+// O backend recebe os dados e chama a API com a URL encriptada
+var API_PIX_CRIAR='/api/guilherme/pix';
+var API_PIX_STATUS='/api/guilherme/pix/status';
+
+var valor=null;
+var txId=null;
+var pollTimer=null;
+var countTimer=null;
+
+function fmt(v){return new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:2}).format(v)}
+
+function abrirModal(){
+  var m=document.getElementById('modal');
+  if(m){m.classList.add('on');document.body.style.overflow='hidden';irStep1()}
+}
+
+function fecharModal(){
+  var m=document.getElementById('modal');
+  if(m){m.classList.remove('on');document.body.style.overflow='';valor=null;txId=null;
+    if(pollTimer){clearInterval(pollTimer);pollTimer=null}
+    if(countTimer){clearInterval(countTimer);countTimer=null}
+    document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')});
+    var c=document.getElementById('customVal');if(c)c.value='';
+    var n=document.getElementById('nome');if(n)n.value='';
+    var cp=document.getElementById('cpf');if(cp)cp.value='';
+    var em=document.getElementById('email');if(em)em.value='';
+    var f=document.getElementById('fone');if(f)f.value='';
+    document.getElementById('loading').style.display='none';
+    var qr=document.getElementById('qrcode');if(qr)qr.innerHTML='';
+  }
+}
+
+function showStep(id){
+  document.querySelectorAll('.m-step').forEach(function(s){s.classList.remove('on')});
+  var t=document.getElementById(id);if(t)t.classList.add('on');
+  document.getElementById('loading').style.display='none';
+}
+
+function irStep1(){showStep('step1')}
+
+function irStep2(){
+  var c=document.getElementById('customVal'),cv=c?parseFloat(c.value):0;
+  var v=valor;if(cv>0)v=cv;
+  if(!v||v<=0){alert('Selecione ou digite um valor.');return}
+  if(v<30){alert('Valor minimo: R$ 30,00.');return}
+  if(v>7000){alert('Valor maximo: R$ 7.000,00.');return}
+  valor=v;
+  var d=document.getElementById('showVal');if(d)d.textContent=fmt(valor);
+  showStep('step2');
+}
+
+function escolher(v,btn){
+  valor=v;
+  document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')});
+  if(btn)btn.classList.add('sel');
+  var c=document.getElementById('customVal');if(c)c.value='';
+}
+
+function limparSel(){
+  valor=null;
+  document.querySelectorAll('.vbtn').forEach(function(b){b.classList.remove('sel')});
+}
+
+function gerarPix(){
+  if(!valor||valor<=0)return;
+
+  var cpfEl=document.getElementById('cpf');
+  var cpfClean=cpfEl.value.replace(/\D/g,'');
+  if(cpfClean.length!==11&&cpfClean.length!==14){
+    alert('Por favor, digite um CPF valido (11 digitos).');
+    cpfEl.focus();
+    return;
+  }
+
+  var nome=document.getElementById('nome').value.trim()||'Doador Anonimo';
+  var email=document.getElementById('email').value.trim()||'doador@coracaosolidario.org';
+  var foneRaw=document.getElementById('fone').value.replace(/\D/g,'');
+  var telefone=foneRaw.length>=10?foneRaw:'11000000000';
+  var amountCents=Math.round(valor*100);
+
+  var params=new URLSearchParams(window.location.search);
+  var utmData={};
+  ['utm_source','utm_campaign','utm_medium','utm_content','utm_term'].forEach(function(k){
+    var v=params.get(k);if(v)utmData[k]=v;
+  });
+
+  document.querySelectorAll('.m-step').forEach(function(s){s.classList.remove('on')});
+  document.getElementById('loading').style.display='flex';
+
+  fetch(API_PIX_CRIAR,{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({
+      amount:amountCents,
+      customer:{name:nome,document:cpfClean,email:email,phone:telefone},
+      item:{title:'Doacao - Ajude o Guilherme - Coracao Solidario',price:amountCents,quantity:1},
+      paymentMethod:'PIX',
+      utm:utmData
+    })
+  })
+  .then(function(res){
+    if(!res.ok)throw new Error('Erro '+res.status);
+    return res.json();
+  })
+  .then(function(data){
+    txId=data.transactionId;
+    mostrarPix(data.pixCode);
+    iniciarPolling();
+    iniciarTimer();
+  })
+  .catch(function(){
+    document.getElementById('loading').style.display='none';
+    alert('Erro ao gerar o PIX. Verifique seus dados e tente novamente.');
+    showStep('step2');
+  });
+}
+
+function mostrarPix(pixCode){
+  document.getElementById('loading').style.display='none';
+  document.getElementById('pixCodeText').textContent=pixCode;
+
+  var qrEl=document.getElementById('qrcode');
+  qrEl.innerHTML='';
+  if(typeof QRCode!=='undefined'){
+    new QRCode(qrEl,{text:pixCode,width:200,height:200,colorDark:'#003366',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M});
+  }
+  showStep('stepPix');
+}
+
+function copiarPix(){
+  var code=document.getElementById('pixCodeText').textContent;
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(code).then(mostrarCopiado).catch(function(){copiarFallback(code)});
+  }else{copiarFallback(code)}
+}
+
+function copiarFallback(text){
+  var ta=document.createElement('textarea');
+  ta.value=text;ta.style.position='fixed';ta.style.opacity='0';
+  document.body.appendChild(ta);ta.select();
+  try{document.execCommand('copy');mostrarCopiado()}catch(e){}
+  document.body.removeChild(ta);
+}
+
+function mostrarCopiado(){
+  var btn=document.getElementById('btnCopy');
+  btn.textContent='\u2713 CODIGO COPIADO!';
+  btn.classList.add('copiado');
+  setTimeout(function(){btn.textContent='COPIAR CODIGO PIX';btn.classList.remove('copiado')},3000);
+}
+
+function iniciarPolling(){
+  if(pollTimer)clearInterval(pollTimer);
+  pollTimer=setInterval(function(){
+    if(!txId)return;
+    fetch(API_PIX_STATUS+'?transactionId='+encodeURIComponent(txId))
+    .then(function(res){return res.json()})
+    .then(function(data){
+      if(data.status==='COMPLETED'){
+        clearInterval(pollTimer);pollTimer=null;
+        clearInterval(countTimer);countTimer=null;
+        mostrarSucesso();
+      }
+    })
+    .catch(function(){});
+  },5000);
+}
+
+function iniciarTimer(){
+  var remaining=15*60;
+  if(countTimer)clearInterval(countTimer);
+  countTimer=setInterval(function(){
+    remaining--;
+    if(remaining<=0){
+      clearInterval(countTimer);countTimer=null;
+      clearInterval(pollTimer);pollTimer=null;
+      alert('Tempo expirado. Por favor, gere um novo PIX.');
+      fecharModal();
+      return;
+    }
+    var min=Math.floor(remaining/60);
+    var sec=remaining%60;
+    var el=document.getElementById('pixTimer');
+    if(el)el.innerHTML='Expira em <b>'+(min<10?'0':'')+min+':'+(sec<10?'0':'')+sec+'</b>';
+  },1000);
+}
+
+function mostrarSucesso(){
+  document.getElementById('sucessoValor').textContent=fmt(valor);
+  showStep('stepSucesso');
+}
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(function(b){
+  b.addEventListener('click',function(){
+    var item=this.parentElement,resp=item.querySelector('.faq-a'),open=item.classList.contains('on');
+    document.querySelectorAll('.faq-item.on').forEach(function(i){i.classList.remove('on');var r=i.querySelector('.faq-a');if(r)r.style.maxHeight='0'});
+    if(!open&&resp){item.classList.add('on');resp.style.maxHeight=resp.scrollHeight+'px'}
+  });
+});
+
+// Sticky dock
+(function(){
+  var dock=document.getElementById('dock'),hero=document.getElementById('btnHero');
+  if(!dock||!hero)return;
+  if('IntersectionObserver' in window)
+    new IntersectionObserver(function(e){dock.classList.toggle('on',!e[0].isIntersecting)},{threshold:0}).observe(hero);
+})();
+
+// Abrir modal
+document.querySelectorAll('.js-modal').forEach(function(b){
+  b.addEventListener('click',function(e){e.preventDefault();abrirModal()});
+});
+
+// Fechar ao clicar fora
+document.getElementById('modal').addEventListener('click',function(e){if(e.target===this)fecharModal()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')fecharModal()});
+
+// Mascara CPF: 000.000.000-00
+var cpfInput=document.getElementById('cpf');
+if(cpfInput)cpfInput.addEventListener('input',function(){
+  var v=this.value.replace(/\D/g,'').slice(0,11);
+  if(v.length>9)v=v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6,9)+'-'+v.slice(9);
+  else if(v.length>6)v=v.slice(0,3)+'.'+v.slice(3,6)+'.'+v.slice(6);
+  else if(v.length>3)v=v.slice(0,3)+'.'+v.slice(3);
+  this.value=v;
+});
+
+// Mascara telefone: (00) 00000-0000
+var ph=document.getElementById('fone');
+if(ph)ph.addEventListener('input',function(){
+  var v=this.value.replace(/\D/g,'').slice(0,11);
+  if(v.length>6)v='('+v.slice(0,2)+') '+v.slice(2,7)+'-'+v.slice(7);
+  else if(v.length>2)v='('+v.slice(0,2)+') '+v.slice(2);
+  else if(v.length>0)v='('+v;
+  this.value=v;
+});
+</script>
+
+</body>
+</html>
