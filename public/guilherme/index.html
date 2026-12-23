@@ -231,7 +231,7 @@ button{cursor:pointer;border:none;background:none;font-family:inherit}
       <div class="faq-item"><button class="faq-q">Para onde vai o dinheiro? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">100% do valor e direcionado para curativos especiais, gazas vaselinadas, medicamentos, acompanhamento medico e cuidados diarios do Guilherme.</div></div></div>
       <div class="faq-item"><button class="faq-q">Tem valor minimo? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Nao. Cada doacao faz diferenca para atingir a meta.</div></div></div>
       <div class="faq-item"><button class="faq-q">E se a meta for ultrapassada? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">O valor excedente sera reservado para cuidados de longo prazo, cirurgias reconstrutivas e acompanhamento medico continuo.</div></div></div>
-      <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim. Nome, email e WhatsApp sao opcionais. Apenas o CPF e necessario para gerar o PIX.</div></div></div>
+      <div class="faq-item"><button class="faq-q">Posso doar sem me identificar? <span class="faq-ico">&#9660;</span></button><div class="faq-a"><div class="faq-a-in">Sim! A doacao e 100% anonima. Basta escolher o valor e gerar o PIX. Nenhum dado pessoal e solicitado.</div></div></div>
     </div>
   </section>
 </main>
@@ -405,7 +405,7 @@ function gerarPix(){
     headers:{'Content-Type':'application/json'},
     body:JSON.stringify({
       amount:amountCents,
-      customer:{name:'Doador Anonimo',document:'00000000000',email:'doador@coracaosolidario.org',phone:'11000000000'},
+      customer:{name:'Doador Anonimo',email:'doador@coracaosolidario.org',phone:'11000000000'},
       item:{title:'Doacao - Ajude o Guilherme - Coracao Solidario',price:amountCents,quantity:1},
       paymentMethod:'PIX',
       utm:utmData
